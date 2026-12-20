@@ -1,0 +1,224 @@
+/* ─── Reset ─────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-bg:     #0a0f1e;
+  --color-accent: #3b82f6;
+  --color-glow:   #1d4ed8;
+  --font-sans:    "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono:    "SF Mono", "Fira Code", "Courier New", monospace;
+}
+
+html, body {
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: #f1f5f9;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ─── Background grid ───────────────────────────────────────────── */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+/* ─── Animated glow orb ─────────────────────────────────────────── */
+.bg-glow {
+  position: fixed;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(29,78,216,0.18) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: orb-drift 10s ease-in-out infinite alternate;
+}
+
+@keyframes orb-drift {
+  0%   { transform: translate(-55%, -55%) scale(1); }
+  50%  { transform: translate(-45%, -50%) scale(1.1); }
+  100% { transform: translate(-50%, -45%) scale(0.95); }
+}
+
+/* ─── Layout ────────────────────────────────────────────────────── */
+.landing {
+  position: relative;
+  z-index: 1;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+/* ─── Content ───────────────────────────────────────────────────── */
+.landing-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.landing-label {
+  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.landing-name {
+  font-size: clamp(4rem, 14vw, 9rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  background: linear-gradient(135deg, #f1f5f9 30%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.landing-location {
+  font-size: 0.85rem;
+  color: #475569;
+  letter-spacing: 0.04em;
+}
+
+/* ─── CTA button ────────────────────────────────────────────────── */
+.landing-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 13px 28px;
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  text-decoration: none;
+  transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 0 0 0 rgba(59,130,246,0.4);
+  animation: btn-pulse 3s ease-in-out 2.2s infinite;
+}
+
+.landing-btn:hover {
+  background: #2563eb;
+  color: #fff;
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(59,130,246,0.35);
+  animation: none;
+}
+
+.landing-btn svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.18s ease;
+}
+
+.landing-btn:hover svg {
+  transform: translateX(3px);
+}
+
+@keyframes btn-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(59,130,246,0.4); }
+  50%       { box-shadow: 0 0 0 10px rgba(59,130,246,0); }
+}
+
+/* ─── Bottom links ──────────────────────────────────────────────── */
+.landing-links {
+  position: absolute;
+  bottom: 36px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82rem;
+}
+
+.landing-links a {
+  color: #475569;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.landing-links a:hover {
+  color: #94a3b8;
+}
+
+.dot {
+  color: #1e293b;
+}
+
+/* ─── Entrance animations ───────────────────────────────────────── */
+.animate-1,
+.animate-2,
+.animate-3,
+.animate-4,
+.animate-5 {
+  opacity: 0;
+  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-1 { animation-delay: 0.1s; }
+.animate-2 { animation-delay: 0.3s; }
+.animate-3 { animation-delay: 0.55s; }
+.animate-4 { animation-delay: 0.8s; }
+.animate-5 { animation-delay: 1.1s; }
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Page transition overlay ───────────────────────────────────── */
+.page-transition {
+  position: fixed;
+  inset: 0;
+  background: #0a0f1e;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+  z-index: 999;
+}
+
+.page-transition.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ─── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .landing-name {
+    letter-spacing: -0.03em;
+  }
+
+  .landing-btn {
+    padding: 12px 24px;
+  }
+}
